@@ -1,0 +1,106 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title> 
+    <link rel="stylesheet" href="css/n_style.css"> 
+    <link rel="stylesheet" href="css/nav.css">
+</head>
+<body> 
+
+<div class="wrapper"> 
+  <nav>
+    <div class="nav-container">
+      <div class="nav-logo">
+        <a href="index.html"><img src="_images/logo.jpg" alt="Logo"></a>
+      </div>
+  
+      <div class="menu-toggle">&#9776;</div> 
+  
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="Staff.html">Salon Info</a>
+        <a href="Prices1.html">Prices</a>
+        <a href="contact.html">Contact Us</a> 
+         <a href="product.html">Products</a> 
+          <a href="review.html">Review </a> 
+        <a href="booking_type.html">Book Appointment</a> 
+         
+         <a href="chatbot.html">Chatbot</a>  
+        <a href="login.html" class="login-btn">Login</a>
+      </div>
+    </div>
+  </nav>
+  
+       
+<div class="text-section">
+  <h3 class="homepage-header">Welcome to Tupac Unisex Salon</h1>
+  <p>
+    Step into a world where style meets excellence!<br>
+    At Tupac Unisex Salon, located in the heart of Vryheid, we're committed to making you look and feel your absolute best.
+    Whether you're after a sharp new haircut, a sleek shave, or a bold hair color, our talented team of professionals is
+    here to bring your vision to life with precision and creativity.<br><br>
+
+    We offer a relaxing, friendly atmosphere where both men and women can enjoy high-quality, personalized services.
+    Our salon is designed for everyone.<br><br>
+
+    Tupac Unisex Salon is here to enhance your unique style – we can't wait to welcome you!
+  </p>
+</div>
+
+<div class="slideshow-portrait">
+  <div class="slide-show">
+    <div class="slide-wrapper">
+      <div class="slide"><img src="_images/Slide2.jpg"></div>
+      <div class="slide"><img src="_images/Slide1.jpg"></div>
+      <div class="slide"><img src="_images/Slide3.jpg"></div>
+      <div class="slide"><img src="_images/Slide4.jpeg"></div>
+    </div>
+  </div>
+</div>
+     
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const userData = JSON.parse(localStorage.getItem("loggedInUser"));
+    const loginBtn = document.querySelector(".login-btn");
+    const navLinks = document.querySelector(".nav-links");
+
+    // Check user role and redirect if needed
+    if (userData) {
+      // If user is Admin, redirect to admin home
+      if (userData.role === "Admin") {
+        window.location.href = "adminHome.html";
+        return; // Stop execution here
+      }
+
+      // Remove login button for regular users
+      if (loginBtn) loginBtn.remove();
+
+      // Create welcome message
+      const welcomeText = document.createElement("span");
+      welcomeText.textContent = `Welcome, ${userData.name}`;
+      welcomeText.style.color = "#d4af37";
+      welcomeText.style.fontWeight = "bold";
+
+      // adds a logout link
+      const logoutLink = document.createElement("a");
+      logoutLink.textContent = "Logout";
+      logoutLink.href = "#";
+      logoutLink.style.marginLeft = "15px";
+      logoutLink.style.color = "#fff";
+      logoutLink.addEventListener("click", () => {
+        localStorage.removeItem("loggedInUser");
+        window.location.reload();
+      });
+
+      // Add to navbar
+      navLinks.appendChild(welcomeText);
+      navLinks.appendChild(logoutLink);
+    }
+  });
+</script>
+
+</body>
+</html>
